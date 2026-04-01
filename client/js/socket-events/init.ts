@@ -49,6 +49,9 @@ socket.on("init", async function (data) {
 				// Server is telling us to open a channel that does not exist
 				// For example, it can be unset if you first open the page after server start
 				switchToChannel(store.state.networks[0].channels[0]);
+			} else if (document.body.classList.contains("public")) {
+				// In public mode with auto-connect, the network will arrive via socket
+				return;
 			} else {
 				await navigate("Connect");
 			}

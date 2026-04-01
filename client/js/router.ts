@@ -39,6 +39,18 @@ const router = createRouter({
 			path: "/connect",
 			component: Connect,
 			props: (route) => ({queryParams: route.query}),
+			beforeEnter(to, from, next) {
+				// In public mode, prevent navigating to Connect — users auto-connect
+				if (
+					document.body.classList.contains("public") &&
+					store.state.networks.length > 0
+				) {
+					next(false);
+					return;
+				}
+
+				next();
+			},
 		},
 		{
 			path: "/settings",

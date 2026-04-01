@@ -988,6 +988,23 @@ function performAuthentication(this: Socket, data: AuthPerformData) {
 
 	if (Config.values.public) {
 		client = new Client(manager!);
+
+		const d = Config.values.defaults;
+		client.config.networks = [
+			{
+				name: d.name,
+				host: d.host,
+				port: d.port,
+				tls: d.tls,
+				rejectUnauthorized: d.rejectUnauthorized,
+				nick: Config.getDefaultNick(),
+				username: d.username || "",
+				realname: d.realname || "",
+				join: d.join,
+				password: d.password || "",
+			} as any,
+		];
+
 		client.connect();
 		manager!.clients.push(client);
 

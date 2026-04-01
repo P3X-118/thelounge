@@ -16,7 +16,7 @@ module.exports = {
 	//   channels and scrollbacks are available when they come back.
 	//
 	// This value is set to `false` by default.
-	public: false,
+	public: true,
 
 	// ### `host`
 	//
@@ -263,16 +263,16 @@ module.exports = {
 	// }
 	// ```
 	defaults: {
-		name: "Libera.Chat",
-		host: "irc.libera.chat",
-		port: 6697,
+		name: "yeet.fm",
+		host: "sgc-ergo",
+		port: 6667,
 		password: "",
-		tls: true,
-		rejectUnauthorized: true,
-		nick: "thelounge%%",
-		username: "thelounge",
-		realname: "",
-		join: "#thelounge",
+		tls: false,
+		rejectUnauthorized: false,
+		nick: "Guest%%",
+		username: "unirc",
+		realname: "UniRC User",
+		join: "#general",
 		leaveMessage: "",
 	},
 
@@ -283,7 +283,7 @@ module.exports = {
 	// These fields will also be hidden from the UI.
 	//
 	// This value is set to `false` by default.
-	lockNetwork: false,
+	lockNetwork: true,
 
 	// ## User management
 

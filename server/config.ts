@@ -8,6 +8,7 @@ import {SearchOptions} from "ldapjs";
 
 import log from "./log";
 import Helper from "./helper";
+import {getRandomNarutoNick} from "./narutoNicks";
 import Utils from "./command-line/utils";
 import Network from "./models/network";
 
@@ -161,13 +162,7 @@ class Config {
 	}
 
 	getDefaultNick() {
-		if (!this.values.defaults.nick) {
-			return "thelounge";
-		}
-
-		return this.values.defaults.nick.replace(/%/g, () =>
-			Math.floor(Math.random() * 10).toString()
-		);
+		return getRandomNarutoNick();
 	}
 
 	merge(newConfig: ConfigType) {
